@@ -22,6 +22,22 @@ public class GameLobbyTest {
     public GameLobbyTest() { 
     }
     
+    @BeforeAll
+    public static void setUpClass() {
+    }
+    
+    @AfterAll
+    public static void tearDownClass() {
+    }
+    
+    @BeforeEach
+    public void setUp() {
+    }
+    
+    @AfterEach
+    public void tearDown() {
+    }
+    
     // Good test
     @Test
     public void testAddPlayerGood() {

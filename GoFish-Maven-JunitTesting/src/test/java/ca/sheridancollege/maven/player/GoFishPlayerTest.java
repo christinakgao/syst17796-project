@@ -7,8 +7,12 @@ package ca.sheridancollege.maven.player;
 import ca.sheridancollege.maven.cards.PlayingCard;
 import ca.sheridancollege.maven.enums.Rank;
 import ca.sheridancollege.maven.enums.Suit;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
 
 /**
  *
@@ -17,6 +21,22 @@ import static org.junit.jupiter.api.Assertions.*;
 public class GoFishPlayerTest {
     
     public GoFishPlayerTest() {
+    }
+    
+    @BeforeAll
+    public static void setUpClass() {
+    }
+    
+    @AfterAll
+    public static void tearDownClass() {
+    }
+    
+    @BeforeEach
+    public void setUp() {
+    }
+    
+    @AfterEach
+    public void tearDown() {
     }
     
     // Testing 2 methods from this class: setName and makeBook

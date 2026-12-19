@@ -10,9 +10,12 @@ import ca.sheridancollege.maven.enums.Suit;
 import ca.sheridancollege.maven.player.GoFishPlayer;
 import ca.sheridancollege.maven.player.Player;
 import java.util.ArrayList;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.BeforeAll;
 
 /**
  *
@@ -21,6 +24,14 @@ import static org.junit.jupiter.api.Assertions.*;
 public class GoFishGameTest {
     
     public GoFishGameTest() {
+    }
+    
+    @BeforeAll
+    public static void setUpClass() {
+    }
+    
+    @AfterAll
+    public static void tearDownClass() {
     }
     
     // Setup
@@ -40,6 +51,10 @@ public class GoFishGameTest {
         instance.setPlayers(list);
     }
 
+    @AfterEach
+    public void tearDown() {
+    }
+    
     // Good test
     @Test
     public void testAskForCardGood() {
