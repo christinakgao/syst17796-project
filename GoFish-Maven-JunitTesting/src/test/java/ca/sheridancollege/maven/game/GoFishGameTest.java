@@ -10,6 +10,7 @@ import ca.sheridancollege.maven.enums.Suit;
 import ca.sheridancollege.maven.player.GoFishPlayer;
 import ca.sheridancollege.maven.player.Player;
 import java.util.ArrayList;
+import java.util.List;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -34,6 +35,7 @@ public class GoFishGameTest {
     public static void tearDownClass() {
     }
     
+    // Testing 2 methods, askForCard and getWinner
     // Setup
 
     private GoFishPlayer a;
@@ -55,6 +57,8 @@ public class GoFishGameTest {
     public void tearDown() {
     }
 
+    // askForCard testing
+    
     // Good test: the target holds two kings, so 2 cards are transferred
     @Test
     public void testAskForCardGood() {
@@ -88,5 +92,48 @@ public class GoFishGameTest {
         int result = instance.askForCard(a, b, Rank.KING);
         assertEquals(expResult, result);
     }
+    
+    // getWinner testing
+    
+    // Good test: Christina has 1 book and Frankie has none, so Christina wins alone
+    @Test
+    public void testGetWinnersGood() {
+        System.out.println("getWinners - good");
+        for (Suit suit : Suit.values()) {
+            a.getHand().addCard(new PlayingCard(suit, Rank.KING));
+        }
+        a.makeBook(Rank.KING);
+        List<GoFishPlayer> expResult = new ArrayList<>();
+        expResult.add(a);
+        List<GoFishPlayer> result = instance.getWinners();
+        assertEquals(expResult, result);
+    }
 
+    // Bad test: both players have 1 book, so the result is a tie of both
+    @Test
+    public void testGetWinnersBad() {
+        System.out.println("getWinners - bad");
+        for (Suit suit : Suit.values()) {
+            a.getHand().addCard(new PlayingCard(suit, Rank.KING));
+            b.getHand().addCard(new PlayingCard(suit, Rank.FIVE));
+        }
+        a.makeBook(Rank.KING);
+        b.makeBook(Rank.FIVE);
+        List<GoFishPlayer> expResult = new ArrayList<>();
+        expResult.add(a);
+        expResult.add(b);
+        List<GoFishPlayer> result = instance.getWinners();
+        assertEquals(expResult, result);
+    }
+
+    // Boundary test: nobody has a book (0 books each), so everyone is tied
+    @Test
+    public void testGetWinnersBoundary() {
+        System.out.println("getWinners - boundary");
+        List<GoFishPlayer> expResult = new ArrayList<>();
+        expResult.add(a);
+        expResult.add(b);
+        List<GoFishPlayer> result = instance.getWinners();
+        assertEquals(expResult, result);
+    }
 }
