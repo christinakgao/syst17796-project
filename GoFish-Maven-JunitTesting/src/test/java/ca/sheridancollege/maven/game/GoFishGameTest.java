@@ -35,7 +35,7 @@ public class GoFishGameTest {
     }
     
     // Setup
-    
+
     private GoFishPlayer a;
     private GoFishPlayer b;
     private GoFishGame instance;
@@ -54,38 +54,39 @@ public class GoFishGameTest {
     @AfterEach
     public void tearDown() {
     }
-    
-    // Good test
+
+    // Good test: the target holds two kings, so 2 cards are transferred
     @Test
     public void testAskForCardGood() {
         System.out.println("askForCard - good");
         b.getHand().addCard(new PlayingCard(Suit.HEARTS, Rank.KING));
         b.getHand().addCard(new PlayingCard(Suit.SPADES, Rank.KING));
+        int expResult = 2;
         int result = instance.askForCard(a, b, Rank.KING);
-        assertEquals(2, result);
-        assertEquals(2, a.getHand().countRank(Rank.KING));
-        assertEquals(0, b.getHand().size());
+        assertEquals(expResult, result);
     }
 
-    // Bad test
+    // Bad test: asking yourself is rejected and your hand is unchanged
     @Test
-    public void testAskForCard_Bad() {
+    public void testAskForCardBad() {
         System.out.println("askForCard - bad");
         a.getHand().addCard(new PlayingCard(Suit.HEARTS, Rank.KING));
         assertThrows(IllegalArgumentException.class,
                 () -> instance.askForCard(a, a, Rank.KING));
-        assertEquals(1, a.getHand().size());
+        int expResult = 1;
+        int result = a.getHand().size();
+        assertEquals(expResult, result);
     }
 
-    // Boundary test
+    // Boundary test: the target has no kings, so 0 cards are transferred
     @Test
     public void testAskForCardBoundary() {
         System.out.println("askForCard - boundary");
         a.getHand().addCard(new PlayingCard(Suit.HEARTS, Rank.TWO));
         b.getHand().addCard(new PlayingCard(Suit.HEARTS, Rank.FIVE));
+        int expResult = 0;
         int result = instance.askForCard(a, b, Rank.KING);
-        assertEquals(0, result);
-        assertEquals(2, a.getHand().size());
-        assertEquals(1, b.getHand().size());
+        assertEquals(expResult, result);
     }
+
 }

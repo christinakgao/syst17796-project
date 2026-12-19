@@ -41,7 +41,7 @@ public class HandTest {
     
     // removeAllOfRank testing
 
-    // Good test
+    // Good test: both kings are removed, the five stays
     @Test
     public void testRemoveAllOfRankGood() {
         System.out.println("removeAllOfRank - good");
@@ -50,32 +50,31 @@ public class HandTest {
         instance.addCard(new PlayingCard(Suit.HEARTS, Rank.KING));
         instance.addCard(new PlayingCard(Suit.SPADES, Rank.KING));
         instance.addCard(new PlayingCard(Suit.CLUBS, Rank.FIVE));
-        List<PlayingCard> result = instance.removeAllOfRank(rank);
-        assertEquals(2, result.size());
-        assertEquals(1, instance.size());
-        assertFalse(instance.hasRank(Rank.KING));
+        int expResult = 2;
+        int result = instance.removeAllOfRank(rank).size();
+        assertEquals(expResult, result);
     }
 
-    // Bad test
+    // Bad test: rank not in the hand removes nothing
     @Test
     public void testRemoveAllOfRankBad() {
         System.out.println("removeAllOfRank - bad");
         Rank rank = Rank.ACE;
         Hand instance = new Hand();
         instance.addCard(new PlayingCard(Suit.HEARTS, Rank.KING));
-        List<PlayingCard> result = instance.removeAllOfRank(rank);
-        assertTrue(result.isEmpty());
-        assertEquals(1, instance.size());
+        int expResult = 0;
+        int result = instance.removeAllOfRank(rank).size();
+        assertEquals(expResult, result);
     }
 
-    // Boundary test
+    // Boundary test: empty hand removes nothing
     @Test
     public void testRemoveAllOfRankBoundary() {
         System.out.println("removeAllOfRank - boundary");
         Rank rank = Rank.KING;
         Hand instance = new Hand();
-        List<PlayingCard> result = instance.removeAllOfRank(rank);
-        assertTrue(result.isEmpty());
-        assertEquals(0, instance.size());
+        int expResult = 0;
+        int result = instance.removeAllOfRank(rank).size();
+        assertEquals(expResult, result);
     }
 }

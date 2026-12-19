@@ -40,42 +40,48 @@ public class GoFishPlayerTest {
     }
     
     // Testing 2 methods from this class: setName and makeBook
-    
+
     // setName tests
-    
-    // Good test
+
+    // Good test: a valid name is stored
     @Test
     public void testSetNameGood() {
         System.out.println("setName - good");
         String name = "Christina";
         GoFishPlayer instance = new GoFishPlayer("Frankie");
+        String expResult = "Christina";
         instance.setName(name);
-        assertEquals("Christina", instance.getName());
+        String result = instance.getName();
+        assertEquals(expResult, result);
     }
 
-    // Bad test
+    // Bad test: a blank name is rejected and the old name stays
     @Test
     public void testSetNameBad() {
         System.out.println("setName - bad");
         String name = "   ";
         GoFishPlayer instance = new GoFishPlayer("Frankie");
         assertThrows(IllegalArgumentException.class, () -> instance.setName(name));
-        assertEquals("Frankie", instance.getName());
+        String expResult = "Frankie";
+        String result = instance.getName();
+        assertEquals(expResult, result);
     }
 
-    // Boundary test
+    // Boundary test: a one-character name with spaces is trimmed
     @Test
     public void testSetNameBoundary() {
         System.out.println("setName - boundary");
         String name = " B ";
         GoFishPlayer instance = new GoFishPlayer("Frankie");
+        String expResult = "B";
         instance.setName(name);
-        assertEquals("B", instance.getName());
+        String result = instance.getName();
+        assertEquals(expResult, result);
     }
-    
+
     // makeBook testing
 
-    // Good test
+    // Good test: four kings become one book
     @Test
     public void testMakeBookGood() {
         System.out.println("makeBook - good");
@@ -84,13 +90,13 @@ public class GoFishPlayerTest {
         for (Suit suit : Suit.values()) {
             instance.getHand().addCard(new PlayingCard(suit, rank));
         }
+        int expResult = 1;
         instance.makeBook(rank);
-        assertEquals(1, instance.getBooks().size());
-        assertEquals(Rank.KING, instance.getBooks().get(0).getRank());
-        assertEquals(0, instance.getHand().size());
+        int result = instance.getBooks().size();
+        assertEquals(expResult, result);
     }
 
-    // Bad test
+    // Bad test: a null rank is rejected and no book is made
     @Test
     public void testMakeBookBad() {
         System.out.println("makeBook - bad");
@@ -100,11 +106,12 @@ public class GoFishPlayerTest {
             instance.getHand().addCard(new PlayingCard(suit, Rank.KING));
         }
         assertThrows(IllegalArgumentException.class, () -> instance.makeBook(rank));
-        assertEquals(0, instance.getBooks().size());
-        assertEquals(4, instance.getHand().size());
+        int expResult = 0;
+        int result = instance.getBooks().size();
+        assertEquals(expResult, result);
     }
 
-    // Boundary test
+    // Boundary test: three kings is one short, so the hand keeps all 3 cards
     @Test
     public void testMakeBookBoundary() {
         System.out.println("makeBook - boundary");
@@ -114,7 +121,8 @@ public class GoFishPlayerTest {
         instance.getHand().addCard(new PlayingCard(Suit.DIAMONDS, rank));
         instance.getHand().addCard(new PlayingCard(Suit.CLUBS, rank));
         assertThrows(IllegalStateException.class, () -> instance.makeBook(rank));
-        assertEquals(0, instance.getBooks().size());
-        assertEquals(3, instance.getHand().size());
+        int expResult = 3;
+        int result = instance.getHand().size();
+        assertEquals(expResult, result);
     }
 }

@@ -40,7 +40,7 @@ public class GoFishPlayer extends Player {
         if (rank == null) {
             throw new IllegalArgumentException("A rank must be chosen to make a book.");
         }
-        if (!hand.makeBook(rank)) {
+        if (!hand.removeBook(rank)) {
             throw new IllegalStateException("You need all four cards of that value to make a book.");
         }
         books.add(new CardBook(rank));

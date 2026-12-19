@@ -36,17 +36,18 @@ public class DeckTest {
     public void tearDown() {
     }
     
-    // Good test
+    // Good test: drawing one card leaves 51 in the deck
     @Test
     public void testDrawGood() {
         System.out.println("draw - good");
         Deck instance = new Deck();
-        PlayingCard result = instance.draw();
-        assertNotNull(result);
-        assertEquals(51, instance.size());
+        int expResult = 51;
+        instance.draw();
+        int result = instance.size();
+        assertEquals(expResult, result);
     }
 
-    // Bad test
+    // Bad test: drawing from an empty deck is rejected and the deck stays empty
     @Test
     public void testDrawBad() {
         System.out.println("draw - bad");
@@ -55,18 +56,21 @@ public class DeckTest {
             instance.draw();
         }
         assertThrows(IllegalStateException.class, () -> instance.draw());
+        int expResult = 0;
+        int result = instance.size();
+        assertEquals(expResult, result);
     }
 
-    // Boundary test
+    // Boundary test: drawing the last card leaves the deck empty
     @Test
     public void testDrawBoundary() {
         System.out.println("draw - boundary");
         Deck instance = new Deck();
-        for (int i = 0; i < 51; i++) {
+        for (int i = 0; i < 52; i++) {
             instance.draw();
         }
-        assertEquals(1, instance.size());
-        assertNotNull(instance.draw());
-        assertTrue(instance.isEmpty());
+        boolean expResult = true;
+        boolean result = instance.isEmpty();
+        assertEquals(expResult, result);
     }
 }

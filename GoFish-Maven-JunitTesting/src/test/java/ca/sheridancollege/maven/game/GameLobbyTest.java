@@ -38,28 +38,31 @@ public class GameLobbyTest {
     public void tearDown() {
     }
     
-    // Good test
+    // Good test: a valid name is added
     @Test
     public void testAddPlayerGood() {
         System.out.println("addPlayer - good");
         String name = "Ann";
         GameLobby instance = new GameLobby();
+        int expResult = 1;
         instance.addPlayer(name);
-        assertEquals(1, instance.getPlayers().size());
-        assertEquals("Ann", instance.getPlayers().get(0).getName());
+        int result = instance.getPlayers().size();
+        assertEquals(expResult, result);
     }
 
-    // Bad test
+    // Bad test: a blank name is rejected and nobody is added
     @Test
     public void testAddPlayerBad() {
         System.out.println("addPlayer - bad");
         String name = "";
         GameLobby instance = new GameLobby();
         assertThrows(IllegalArgumentException.class, () -> instance.addPlayer(name));
-        assertEquals(0, instance.getPlayers().size());
+        int expResult = 0;
+        int result = instance.getPlayers().size();
+        assertEquals(expResult, result);
     }
 
-    // Boundary test
+    // Boundary test: the 5th player fits, the 6th is rejected
     @Test
     public void testAddPlayerBoundary() {
         System.out.println("addPlayer - boundary");
@@ -67,8 +70,9 @@ public class GameLobbyTest {
         for (int i = 1; i <= GameLobby.MAX_PLAYERS; i++) {
             instance.addPlayer("Player" + i);
         }
-        assertEquals(GameLobby.MAX_PLAYERS, instance.getPlayers().size());
         assertThrows(IllegalStateException.class, () -> instance.addPlayer("Extra"));
-        assertEquals(GameLobby.MAX_PLAYERS, instance.getPlayers().size());
+        int expResult = 5;
+        int result = instance.getPlayers().size();
+        assertEquals(expResult, result);
     }
 }

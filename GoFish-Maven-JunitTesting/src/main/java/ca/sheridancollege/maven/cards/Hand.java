@@ -63,7 +63,7 @@ public class Hand extends GroupOfCards {
         return removed;
     }
 
-    public boolean makeBook(Rank rank) {
+    public boolean removeBook(Rank rank) {
         if (countRank(rank) != BOOK_SIZE) {
             return false;
         }
