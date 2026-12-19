@@ -12,9 +12,24 @@ package ca.sheridancollege.project;
  * @author chris
  */
 public class CardBook extends GroupOfCards {
-    
-    public CardBook(int size) {
-        super(size);
+    private static final int BOOK_SIZE = 4;
+    private final Rank rank;
+
+    public CardBook(Rank rank) {
+        super(BOOK_SIZE);
+        if (rank == null) {
+            throw new IllegalArgumentException("Book rank cannot be null");
+        }
+        this.rank = rank;
+    }
+
+    public Rank getRank() {
+        return rank;
+    }
+
+    @Override
+    public String toString() {
+        return rank.getSymbol();
     }
     
 }

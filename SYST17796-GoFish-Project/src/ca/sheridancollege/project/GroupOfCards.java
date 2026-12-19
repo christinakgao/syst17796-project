@@ -1,6 +1,6 @@
 /**
- * SYST 17796 Project Base code.
- * Students can modify and extend to implement their game.
+ * SYST 17796 Project
+ * 
  * Name: Ke Xin (Christina) Gao
  * Student Number: 991610458
  * Date: Fall 2026
@@ -19,19 +19,15 @@ import java.util.Collections;
  */
 public class GroupOfCards {
 
-    //The group of cards, stored in an ArrayList
     private ArrayList<Card> cards;
     private int size;//the size of the grouping
 
     public GroupOfCards(int size) {
+        validateSize(size);
         this.size = size;
+        this.cards = new ArrayList<>(); // Modified from base code
     }
 
-    /**
-     * A method that will get the group of cards as an ArrayList
-     *
-     * @return the group of cards.
-     */
     public ArrayList<Card> getCards() {
         return cards;
     }
@@ -40,18 +36,19 @@ public class GroupOfCards {
         Collections.shuffle(cards);
     }
 
-    /**
-     * @return the size of the group of cards
-     */
     public int getSize() {
         return size;
     }
 
-    /**
-     * @param size the max size for the group of cards
-     */
     public void setSize(int size) {
+        validateSize(size);
         this.size = size;
     }
 
-}//end class
+    // Added validation in order to prevent negative values
+    private static void validateSize(int size) {
+        if (size < 0) {
+            throw new IllegalArgumentException("Group size cannot be negative: " + size);
+        }
+    }
+}

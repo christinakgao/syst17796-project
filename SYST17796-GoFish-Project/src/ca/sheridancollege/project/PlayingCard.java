@@ -12,43 +12,27 @@ package ca.sheridancollege.project;
  * @author chris
  */
 public class PlayingCard extends Card {
-    
-    public enum Suit {
-        HEARTS, CLUBS, SAPDES, DIAMONDS
-    }
-    
-    public enum Value {
-        ACE, TWO, THREE, FOUR, FIVE, SIX, SEVEN, EIGHT, TEN, JACK, QUEEN, KING
-    }
+    private final Suit suit;
+    private final Rank rank;
 
-    private Value value;
-    private Suit suit;
-    
-    public PlayingCard(Value value, Suit suit) {
-        this.value = value;
+    public PlayingCard(Suit suit, Rank rank) {
+        if (suit == null || rank == null) {
+            throw new IllegalArgumentException("Suit and rank cannot be null");
+        }
         this.suit = suit;
-    }
-    
-    public Value getValue() {
-        return value;
-    }
-
-    public void setValue(Value value) {
-        this.value = value;
+        this.rank = rank;
     }
 
     public Suit getSuit() {
         return suit;
     }
 
-    public void setSuit(Suit suit) {
-        this.suit = suit;
+    public Rank getRank() {
+        return rank;
     }
-
 
     @Override
     public String toString() {
-        return String.format""
+        return rank.getSymbol() + " of " + suit;
     }
-    
 }

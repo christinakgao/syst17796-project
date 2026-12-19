@@ -13,8 +13,28 @@ package ca.sheridancollege.project;
  */
 public class Deck extends GroupOfCards {
     
-    public Deck(int size) {
-        super(size);
+    public Deck() {
+        super(52);
+        for (Suit suit : Suit.values()) {
+            for (Rank rank : Rank.values()) {
+                getCards().add(new PlayingCard(suit, rank));
+            }
+        }
+    }
+
+    public boolean isEmpty() {
+        return getCards().isEmpty();
+    }
+
+    public int size() {
+        return getCards().size();
+    }
+
+    public PlayingCard draw() {
+        if (isEmpty()) {
+            throw new IllegalStateException("Cannot draw from an empty deck");
+        }
+        return (PlayingCard) getCards().remove(size() - 1);
     }
     
 }
