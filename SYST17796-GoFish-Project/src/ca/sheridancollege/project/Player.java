@@ -17,6 +17,7 @@ public abstract class Player {
 
     private String name;
 
+    // Validates before creating Player
     public Player(String name) {
         this.name = requireValidName(name); // Modified from base code
     }
@@ -25,6 +26,7 @@ public abstract class Player {
         return name;
     }
 
+    // Validates before setting name
     public void setName(String name) {
         this.name = requireValidName(name);
     }

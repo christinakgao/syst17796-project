@@ -14,6 +14,8 @@ import java.util.NoSuchElementException;
  * @author chris
  */
 public class Main {
+
+    // Main with error handling
     public static void main(String[] args) {
         try {
             new GoFishGame(new GameConsole()).play();

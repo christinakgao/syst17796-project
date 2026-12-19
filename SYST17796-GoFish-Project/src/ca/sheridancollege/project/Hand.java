@@ -17,8 +17,9 @@ import java.util.List;
 public class Hand extends GroupOfCards {
     private static final int BOOK_SIZE = 4;
 
+    // Hand initiates with size because of GroupOfCards validation
     public Hand() {
-        super(52);
+        super(5);
     }
 
     public void addCard(PlayingCard card) {
