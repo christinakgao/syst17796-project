@@ -8,6 +8,8 @@
 package ca.sheridancollege.project;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 /*
  *
@@ -15,32 +17,33 @@ import java.util.ArrayList;
  */
 public class GoFishPlayer extends Player {
     
-    private static final int BOOK_SIZE = 4;
-    
-    private final Hand hand;
-    private final ArrayList<CardBook> books;
-    
-    // Constructors
+    private final Hand hand = new Hand();
+    private final List<CardBook> books = new ArrayList<>();
+
     public GoFishPlayer(String name) {
-        super(validateName(name));
-        this.hand = new Hand();
-        this.books = new ArrayList<>();
+        super(name);
     }
-    
+
     public Hand getHand() {
-        return this.hand;
+        return hand;
     }
-    
-    public int getBookCount() {
-        
+
+    public List<CardBook> getBooks() {
+        return Collections.unmodifiableList(books);
     }
-    
-    public void addBook(CardBook book) {
-        
+
+    // Throws IllegalArgumentException if the rank is null and throws IllegalStateException if the condition is not met to make a Book
+    public void makeBook(Rank rank) {
+        if (rank == null) {
+            throw new IllegalArgumentException("A rank must be chosen to make a book.");
+        }
+        if (!hand.makeBook(rank)) {
+            throw new IllegalStateException("You need all four cards of that value to make a book.");
+        }
+        books.add(new CardBook(rank));
     }
 
     @Override
     public void play() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
 }

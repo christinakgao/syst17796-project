@@ -1,6 +1,6 @@
 /**
- * SYST 17796 Project Base code.
- * Students can modify and extend to implement their game.
+ * SYST 17796 Project
+ * 
  * Name: Ke Xin (Christina) Gao
  * Student Number: 991610458
  * Date: Fall 2026
@@ -15,37 +15,28 @@ package ca.sheridancollege.project;
  */
 public abstract class Player {
 
-    private String name; //the unique name for this player
+    private String name;
 
-    /**
-     * A constructor that allows you to set the player's unique ID
-     *
-     * @param name the unique ID to assign to this player.
-     */
     public Player(String name) {
-        this.name = name;
+        this.name = requireValidName(name); // Modified from base code
     }
 
-    /**
-     * @return the player name
-     */
     public String getName() {
         return name;
     }
 
-    /**
-     * Ensure that the playerID is unique
-     *
-     * @param name the player name to set
-     */
     public void setName(String name) {
-        this.name = name;
+        this.name = requireValidName(name);
+    }
+    
+    // Validating player input for player name
+    private static String requireValidName(String name) {
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException("Player name cannot be null or blank");
+        }
+        return name.trim();
     }
 
-    /**
-     * The method to be overridden when you subclass the Player class with your specific type of Player and filled in
-     * with logic to play your game.
-     */
     public abstract void play();
 
 }
